@@ -7,7 +7,7 @@ int main() {
 
   long long n; cin >> n;
 
-  long long a[n];
+  vector<long long> a(n);
   for (int i = 0; i < n; i++) {
     long long x;
     cin >> x;
@@ -17,9 +17,10 @@ int main() {
   long long cnt = 0;
 
   for (int i = 0; i < n - 1; i++) {
-    while (a[i] > a[i + 1]) {
-      a[i + 1]++;
-      cnt++;
+    if (a[i] > a[i + 1]) {
+      long long x = a[i] - a[i + 1];
+      a[i + 1] += x;
+      cnt += x;
     }
   }
 
